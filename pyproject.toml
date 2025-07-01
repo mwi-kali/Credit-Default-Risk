@@ -1,0 +1,42 @@
+[project]
+name = "credit-default-risk"
+version = "1.0.0"
+description = "A points scorecard and a calibrated gradient boosting model for default on the next credit card payment, with the break even cutoff and a fairness audit."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Sharleen Mwikali Muoki" }]
+dependencies = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.10",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=2.0",
+    "pandas>=2.3",
+    "scikit-learn>=1.7",
+    "seaborn>=0.13",
+    "threadpoolctl>=3.5",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0",
+    "ruff>=0.12",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2025-06-30T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S101"]
